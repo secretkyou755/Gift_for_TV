@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Gift for My TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(circle at center, rgba(30,30,30,1) 0%, rgba(0,0,0,1) 100%);
+    background-size: 200% 200%;
+    animation: gradientMove 10s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-family: 'Playfair Display', serif;
+  }
+  @keyframes gradientMove {
+    0%, 100% { background-position: center; }
+    50% { background-position: 100% 50%; }
+  }
+  .spotlight {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(circle at center, rgba(255,0,100,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .card {
+    background: rgba(0,0,0,0.6);
+    border-radius: 20px;
+    padding: 32px;
+    max-width: 800px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(255,0,100,0.3);
+    position: relative;
+    z-index: 1;
+  }
+  h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    color: #ff4f87;
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-weight: 300;
+    font-size: 16px;
+    color: #f1f1f1;
+    margin-bottom: 20px;
+  }
+  .poem {
+    display: none;
+    margin-top: 20px;
+    font-size: clamp(18px, 2.3vw, 22px);
+    line-height: 1.9;
+    color: #f8d7e0;
+    font-family: 'Dancing Script', cursive;
+  }
+  .line {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+    transition: all .8s ease;
+  }
+  .line.show {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+  .highlight {
+    color: #ff4f87;
+    text-shadow: 0 0 5px #ff4f87, 0 0 10px #ff4f87;
+  }
+  .actions {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .heart-btn {
+    border: none;
+    padding: 14px 18px;
+    border-radius: 50%;
+    background: #ff4f87;
+    color: #fff;
+    font-weight: 700;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,79,135,.6);
+    transition: transform .15s ease, box-shadow .2s ease;
+  }
+  .heart-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px rgba(255,79,135,.9);
+  }
+  .signature {
+    margin-top: 25px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: #ff4f87;
+    text-shadow: 0 0 8px #ff4f87;
+  }
+  audio {
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<div class="spotlight"></div>
+
+<div class="card" id="cardContent">
+  <h1>A Small Gift for My TV</h1>
+  <div class="subtitle">
+    A poem describing my feelings for you, but in a sexual sense 😉<br>
+    From your man, Sarim
+  </div>
+
+  <main class="poem" id="poem">
+    <div class="line">Oh TV, This sensual scent of your body</div>
+    <div class="line">Makes my <span class="highlight">junior</span> dance in joy</div>
+    <div class="line">I just want to be <span class="highlight">dominated</span> by you now</div>
+    <div class="line">So let me lean over you</div>
+    <div class="line">Let your irresistible desire take over me</div>
+    <div class="line">And then completely submit to me</div>
+    <div class="line">So let your <span class="highlight">mouth</span> do its job</div>
+    <div class="line">And let my fingers explore even more</div>
+    <div class="line">All I want are countless <span class="highlight">orgasms</span></div>
+    <div class="line">All of them, In my heart</div>
+    <div class="line">Once again, for the sake of you and me</div>
+    <div class="line">We'll make love tonight</div>
+    <div class="line">Underneath the whimpers of your resistance</div>
+    <div class="line">Your body sways in joy</div>
+    <div class="line">Since when did you become so lustful?</div>
+    <div class="line">"Oh TV, it's you who made me lie"</div>
+  </main>
+
+  <div class="actions">
+    <button class="heart-btn" id="revealBtn">❤️</button>
+    <button class="heart-btn" id="replayBtn" style="display:none;">💋</button>
+  </div>
+
+  <div class="signature">With love, Sarim</div>
+</div>
+
+<audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/14/audio_c5a8b9e87d.mp3?filename=romantic-melody-11092.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+  const poem = document.getElementById('poem');
+  const lines = [...poem.querySelectorAll('.line')];
+  const revealBtn = document.getElementById('revealBtn');
+  const replayBtn = document.getElementById('replayBtn');
+  const bgMusic = document.getElementById('bgMusic');
+  const cardContent = document.getElementById('cardContent');
+
+  function resetPoem(){
+    lines.forEach(l => l.classList.remove('show'));
+  }
+  function revealPoem(){
+    bgMusic.play();
+    poem.style.display = 'block';
+    resetPoem();
+    lines.forEach((l, i) => {
+      setTimeout(() => l.classList.add('show'), i * 900);
+    });
+    revealBtn.style.display = 'none';
+    replayBtn.style.display = 'inline-block';
+    setTimeout(() => {
+      document.body.style.background = "black";
+      cardContent.innerHTML = `
+        <h1 style='color:#ff4f87;'>I love you, TV ❤️</h1>
+        <button class="heart-btn" onclick="goBackToPoem()">One more round? Ahem Ahem</button>
+      `;
+    }, lines.length * 900 + 3000);
+  }
+
+  function goBackToPoem(){
+    document.body.style.background = "";
+    cardContent.innerHTML = `
+      <h1>A Small Gift for My TV</h1>
+      <div class="subtitle">A poem describing my feelings for you, but in a sexual sense 😉<br>From your man, Sarim</div>
+      <main class="poem" style="display:block;">${poem.innerHTML}</main>
+      <div class="signature">With love, Sarim</div>
+    `;
+  }
+
+  revealBtn.addEventListener('click', () => {
+    const pass = prompt("Enter password to read the poem:");
+    if(pass === "softv"){
+      revealPoem();
+    } else {
+      alert("Wrong password! 😏");
+    }
+  });
+
+  replayBtn.addEventListener('click', () => { resetPoem(); setTimeout(revealPoem, 250); });
+</script>
+
+</body>
+</html>
